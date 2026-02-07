@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Letter for Divuu 💌</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      height:100vh;
+      background:linear-gradient(135deg,#ffb6c1,#ff6f91);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family:'Poppins',sans-serif;
+      overflow:hidden;
+      position:relative;
+    }
+
+
+    /* Letter screen */
+    .letter-screen {
+      text-align:center;
+      cursor:pointer;
+      animation:pulse 2s infinite;
+    }
+    .letter { font-size:100px; }
+    .letter-text { color:#c9184a; font-size:1.3rem; margin-top:15px; }
+    @keyframes pulse {
+      0%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+      100%{transform:scale(1);}
+    }
+
+
+    /* Card */
+    .card {
+      display:none;
+      background:rgba(255,255,255,0.25);
+      backdrop-filter:blur(10px);
+      padding:45px 55px;
+      border-radius:30px;
+      text-align:center;
+      box-shadow:0 25px 50px rgba(0,0,0,0.2);
+      z-index:2;
+    }
+    h1 { font-family:'Playfair Display', serif; font-size:2.6rem; color:#c9184a; margin-bottom:20px; }
+    p { color:#7a1c2b; margin-bottom:30px; font-size:1.1rem; }
+    .buttons { position:relative; height:120px; }
+    button {
+      font-size:1.2rem;
+      padding:14px 38px;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition: transform 0.2s;
+    }
+    #yes { background:#c9184a; color:white; box-shadow:0 12px 25px rgba(201,24,74,0.5); }
+    #yes:hover { transform:scale(1.1); }
+    #no { background:white; color:#c9184a; }
+
+
+    #tryAgain {
+      display:none;
+      margin-top:15px;
+      background:#fff;
+      color:#c9184a;
+      padding:10px 25px;
+      border-radius:25px;
+      font-size:1rem;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+
+    #message {
+      color:#7a1c2b;
+      font-family:'Poppins';
+      margin-top:15px;
+      font-size:1.2rem;
+      min-height:24px;
+    }
+
+
+    /* Crying emojis */
+    .crying {
+      position:absolute;
+      top:-50px;
+      font-size:30px;
+      animation:fallCry 5s linear infinite;
+    }
+    @keyframes fallCry {
+      to { transform: translateY(110vh) rotate(360deg); opacity:0; }
+    }
+
+
+    /* Falling roses */
+    .rose {
+      position: absolute;
+      top: -50px; /* start above screen */
+      font-size:30px;
+      animation: fallRose linear forwards;
+    }
+    @keyframes fallRose {
+      0% { transform: translateY(0) rotate(0deg); opacity:1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- LETTER SCREEN -->
+  <div class="letter-screen" id="letterScreen" onclick="openLetter()">
+    <div class="letter">💌</div>
+    <div class="letter-text">A letter for you, Divuu 💖<br>Tap to open</div>
+  </div>
+
+
+  <!-- ROSE QUESTION -->
+  <div class="card" id="roseCard">
+    <h1>Happy Rose Day 🌹</h1>
+    <p>Divuu, will you accept this rose from me?</p>
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Yes 🌹</button>
+      <button id="no" onclick="noClicked()">No 😢</button>
+    </div>
+    <div id="message"></div>
+    <button id="tryAgain" onclick="goBack()">Try again</button>
+  </div>
+
+
+  <script>
+    const letterScreen = document.getElementById("letterScreen");
+    const roseCard = document.getElementById("roseCard");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const message = document.getElementById("message");
+    const tryAgainBtn = document.getElementById("tryAgain");
+
+
+    let cryingInterval = null;
+
+
+    function openLetter() {
+      letterScreen.style.display = "none";
+      roseCard.style.display = "block";
+    }
+
+
+    function noClicked() {
+      if(cryingInterval) return; // prevent multiple intervals
+      noBtn.disabled = true;
+      yesBtn.style.display = "none";
+      noBtn.innerHTML = "😢";
+      message.innerText = "Really bachaaa? Try again 😭";
+      tryAgainBtn.style.display = "inline-block";
+
+
+      // continuous crying emojis
+      cryingInterval = setInterval(() => {
+        const cry = document.createElement("div");
+        cry.classList.add("crying");
+        cry.innerText = "😢";
+        cry.style.left = Math.random()*100 + "vw";
+        cry.style.fontSize = Math.random()*30 + 20 + "px";
+        document.body.appendChild(cry);
+        setTimeout(()=>cry.remove(), 6000);
+      }, 400);
+    }
+
+
+    function goBack() {
+      clearInterval(cryingInterval);
+      cryingInterval = null;
+      roseCard.style.display = "none";
+      letterScreen.style.display = "block";
+      yesBtn.style.display = "inline-block";
+      noBtn.innerHTML = "No 😢";
+      noBtn.disabled = false;
+      message.innerText = "";
+      tryAgainBtn.style.display = "none";
+    }
+
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          flex-direction:column;
+          background:linear-gradient(135deg,#ffb6c1,#ff6f91);
+          color:#c9184a;
+          text-align:center;
+          font-family:'Playfair Display',serif;
+        ">
+          <h1 style="font-size:3rem;">🌹 Rose Accepted 🌹</h1>
+          <p style="font-family:Poppins;font-size:1.2rem;margin-top:15px;">
+            Divuu, this rose carries all my love for you 💖<br>
+            Happy Rose Day 🌸
+          </p>
+        </div>
+      `;
+    }
+
+
+    // Falling roses
+    function createRose() {
+      const rose = document.createElement("div");
+      rose.classList.add("rose");
+      rose.innerHTML = "🌹";
+      rose.style.left = Math.random() * 100 + "vw";
+      rose.style.fontSize = Math.random() * 20 + 20 + "px";
+      const duration = Math.random() * 3 + 4; // 4-7s
+      rose.style.animationDuration = duration + "s";
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), duration * 1000);
+    }
+    setInterval(createRose, 300);
+  </script>
+
+
+</body>
+</html>
